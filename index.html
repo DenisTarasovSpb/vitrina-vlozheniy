@@ -79,7 +79,7 @@ h2{font-size:18px;font-weight:600;margin:30px 0 12px;text-wrap:balance}
 .note{font-size:13px;color:var(--muted);margin-top:10px;max-width:860px}
 .line{font-size:13.5px;color:var(--muted)}.line b{color:var(--ink)}.line.warn{background:var(--warn-soft);border-radius:8px;padding:8px 10px;color:var(--warn-ink)}
 table.pay{width:100%;border-collapse:collapse;font-size:14px}.pay td{padding:8px 4px;border-bottom:1px dashed var(--line-strong)}.pay td:nth-child(2){text-align:right;font-weight:600;white-space:nowrap}.pay td:last-child{color:var(--muted);font-size:13px;text-align:right}.pay tr.tot td{border-bottom:0;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}.chip{padding:9px 16px;border-radius:999px;border:1.5px solid rgba(47,111,181,.38);background:var(--surface);font:inherit;font-size:14px;cursor:pointer;color:var(--accent-ink);font-weight:500}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .q{font-weight:600;margin-top:14px}
 .zq textarea{font:inherit;font-size:16px;width:100%;min-height:120px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--rc);background:var(--surface);color:var(--ink);resize:vertical;box-sizing:border-box}
 .zq .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.zq .ok{font-size:13.5px;color:var(--muted);margin-top:8px}
@@ -118,10 +118,34 @@ p.lead{color:var(--muted);font-size:14px;margin:-4px 0 6px}
  .rsb{border:0;background:transparent;font:inherit;font-size:13.5px;color:var(--muted);padding:9px 4px;border-radius:9px;cursor:pointer;line-height:1.2}.rsb.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(31,51,80,.12)}
  .rch{display:none}.rch.on{display:block}.rch>h2:first-child{margin-top:14px}.upd .sp{display:none}.upd .btn{width:100%;justify-content:center}
  .mtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}.mtop b{font-size:14px}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line-strong);padding:6px 6px 10px;z-index:9}
- .tab{display:grid;justify-items:center;gap:2px;padding:6px 2px;font-size:11px;color:var(--muted)}.tab .ti{font-size:22px}.tab.cur{color:var(--accent-ink);font-weight:600}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line-strong);padding:6px 6px 10px;z-index:9;box-shadow:0 -6px 18px rgba(31,51,80,.10)}
+ .tab{display:grid;justify-items:center;gap:3px;padding:4px 2px;font-size:11.5px;color:#3d5170;font-weight:500}.tab .ti{font-size:22px;padding:3px 14px;border-radius:999px}.tab.cur{color:var(--accent-ink);font-weight:600}.tab.cur .ti{background:var(--accent-soft)}
  .price{font-size:28px}.nums b{font-size:14px}
 }
+/* пошаговый подбор (#shag) и пульсирующая кнопка */
+.pulse{display:flex;align-items:center;gap:14px;margin:16px 0 6px;padding:14px 18px;border-radius:var(--r);background:linear-gradient(135deg,#4d8fd6,#2f6fb5);color:#fff;animation:pulse 2.2s infinite;max-width:560px}
+.pulse b{display:block;font-size:17px;font-weight:600}.pulse small{opacity:.92;font-size:13.5px}.pulse>.ti{margin-left:auto;font-size:22px}
+.pulse .pi{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:22px;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,111,181,.5)}70%{box-shadow:0 0 0 14px rgba(47,111,181,0)}100%{box-shadow:0 0 0 0 rgba(47,111,181,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.wiz{max-width:620px}
+.wtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.wback{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);font-weight:500;padding:6px 0}
+.wbar{height:6px;border-radius:3px;background:var(--surface-2);margin:8px 0 22px;overflow:hidden}.wbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.wiz h1{margin-bottom:16px}
+.wopt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;font:inherit;color:var(--ink);cursor:pointer;align-items:center}
+.wopt b{font-size:17px;font-weight:600}.wopt span{grid-column:1;color:var(--muted);font-size:13.5px}
+.wopt em{grid-column:2;grid-row:1/3;font-style:normal;font-size:13px;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.wopt:hover{border-color:var(--accent)}.wopt.on{border-color:var(--accent);background:var(--accent-soft)}
+.wskip{display:block;text-align:center;color:var(--muted);font-size:14px;margin-top:6px;padding:10px}
+.wsum{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px;align-items:center}.wsum span{background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:13px}.wsum a{font-size:13px;color:var(--accent-ink);font-weight:500}
+.wrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--rc);padding:10px 12px;margin-bottom:8px;color:var(--ink)}
+.wi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:20px}
+.wt b{display:block;font-weight:600;font-size:15px}.wt small{color:var(--muted);font-size:12.5px}
+.wp{text-align:right;font-weight:600;white-space:nowrap}.wp small{display:block;font-weight:400;font-size:11.5px;color:var(--faint)}
+.wall{display:block;text-align:center;padding:12px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent-ink);font-weight:600;margin:6px 0 4px}
+.wcta{background:var(--accent-soft);border-radius:var(--r);padding:18px;margin-top:18px;display:grid;gap:4px}.wcta span{color:var(--muted);font-size:14px}.wcta .btn{justify-content:center;margin-top:8px}
+.wlink{display:block;margin-top:14px;color:var(--accent-ink);font-size:14px;font-weight:500}
 /* конструктор портфеля (#portfel) — свои классы k*, чтобы не задевать .chip и .tab сайта */
 .kpf{--warn:#b26a00;--bad-soft:#fbe7e3;--c-kl:#2f6fb5;--c-pp:#6a5acd;--c-kom:#1c7a52;--c-kv:#c77d14;--c-ust:#b8466a;--c-zem:#7a8a2a}
 .kdraft{display:inline-block;font-size:12.5px;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:3px 12px;margin-top:12px}
@@ -285,11 +309,11 @@ V.home=()=>{const p=new URLSearchParams(location.search).get("p"),pr=p&&PRESETS&
  return `<p class="cap">Подборку ведёт Денис Тарасов, агентство недвижимости «Адвекс Юнит» · обновлено ${dt(D.updated)}</p>
  <h1>Куда вложить от ${M(Math.min(...O.map(o=>o.vhod).filter(Boolean)))}: ${VAR(O.length)} в Петербурге, Москве и ещё ${cities-2} ${pl(cities-2,"городе","городах","городах")}</h1>
  <p class="sub">Кладовки, машиноместа, помещения под аренду, квартиры в рассрочку и уступки. У каждого варианта — проверенная цена, расчёт и риски.</p>
+ <a class="pulse" href="#shag/1"><span class="pi"><i class="ti ti-wand"></i></span><span><b>Подобрать за минуту</b><small>Три вопроса — и список подходящих вариантов</small></span><i class="ti ti-arrow-right"></i></a>
  ${mine}
  <div class="upd"><i class="ti ti-sparkles"></i><div><b>Новое ${dt(D.updated)}: квартиры, которых у застройщика уже нет, — в рассрочку от первого покупателя</b><span>${nu} ${pl(nu,"уступка","уступки","уступок")}, кладовки в ${O.filter(o=>o.kind=="reg").length} городах и пятёрки лучших кладовок и машиномест</span></div><span class="sp"></span><a class="btn" href="#ustupki">Смотреть уступки</a></div>
  <h2>Сколько готовы вложить сейчас</h2>
  <div class="money">${BUCK.map(b=>{const n=O.filter(o=>inB(o,b)).length;return `<a class="m" href="#podbor/${b.k}"><b>${b.t.replace(/ /g,NB)}</b><span>${b.d}</span><span class="go">${VAR(n)} →</span></a>`}).join("")}</div>
- <div class="quiz"><i class="ti ti-wand"></i><div><b>Не знаете, с чего начать? Ответьте на три вопроса</b><span>Сумма, срок и цель — и сайт покажет подходящие варианты</span></div><a class="btn" href="#podbor">Подобрать за минуту</a></div>
  <div class="quiz"><i class="ti ti-chart-pie"></i><div><b>Хотите разложить сумму по нескольким видам недвижимости?</b><span>Задайте доли — например, 70% в помещения и 30% в кладовки — и сравните план по надёжности, ликвидности и доходности</span></div><a class="btn" href="#portfel">Конструктор портфеля</a></div>
  <h2>${NSP}</h2>${secTiles()}
  <div class="quiz"><i class="ti ti-target-arrow"></i><div><b>Не нашли своё на витрине? Опишите цель — подберу лично</b><span>Земля, загородный дом, коммерция в области или другое: напишите сумму и что хотите получить</span></div><a class="btn" href="#zapros">Оставить запрос</a></div>
@@ -420,8 +444,7 @@ function obj(id){const o=BY[id];if(!o)return `<p class="path"><a href="#home">Г
 const QS={s:{q:"Сколько готовы вложить сейчас?",o:BUCK.map(b=>[b.k,b.t])},h:{q:"Через сколько хотите вернуть деньги?",o:[["short","до полутора лет"],["mid","через 2–3 года"],["long","вложение надолго"]]},g:{q:"Что важнее?",o:[["rost","перепродать дороже"],["arenda","сдавать в аренду"],["sohr","сохранить деньги"],["semya","квартира для себя или семьи"]]}};
 const ST={s:null,h:null,g:null};
 V.podbor=arg=>{if(arg)ST.s=arg;
- const res=O.filter(o=>(!ST.s||(entry(o)??0)<=BUCK.find(b=>b.k==ST.s).max)&&(!ST.h||o.hor.includes(ST.h))&&(!ST.g||o.goals.includes(ST.g)))
-  .sort((a,b)=>(entry(b)??0)-(entry(a)??0));
+ const res=qres(ST);
  return `<p class="path"><a href="#home">Главная</a> / Подобрать за минуту</p><h1>Подберите вложение по трём вопросам</h1><p class="sub">Выберите ответы — список ниже обновится сразу. Можно ответить не на все вопросы.</p>
  ${Object.entries(QS).map(([k,q])=>`<p class="q">${q.q}</p><div class="chips">${q.o.map(([v,t])=>`<button class="chip${ST[k]==v?" on":""}" data-q="${k}" data-v="${v}">${t}</button>`).join("")}</div>`).join("")}
  <h2>${res.length?"Подходит "+VAR(res.length):"Ничего не подошло — оставьте запрос, подберу лично"}</h2>${res.length?grid(res):`<div class="cta"><div><b>Под такие условия на витрине пока нет вариантов</b><br><span>Опишите цель — подберу варианты, которых нет на сайте</span></div><a class="btn" href="#zapros"><i class="ti ti-target-arrow"></i>Оставить запрос</a></div>`}`};
@@ -460,6 +483,32 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-z]");if(!c
 document.addEventListener("input",e=>{if(e.target.id=="ztxt"){ZS.txt=e.target.value;zlink()}});
 V.razdely=()=>`<h1>Разделы витрины</h1><p class="sub">${NSP}, реальные сделки и новое на витрине.</p><h2>Куда вложить</h2>${secTiles()}
  <h2>Подобрать и проверить</h2><div class="money"><a class="m" href="#portfel"><b>Конструктор портфеля</b><span>разложить сумму по видам недвижимости</span></a><a class="m" href="#zapros"><b>Запрос под вашу цель</b><span>земля, загородный дом и другое</span></a><a class="m" href="#sdelki"><b>Сделки</b><span>${caseH()}</span></a><a class="m" href="#novoe"><b>Что нового</b><span>обновление ${dt(D.updated)}</span></a></div>`;
+
+/* ---------- пошаговый подбор (#shag/1..3, #shag/itog): по одному вопросу на экран — для телефона и Telegram ---------- */
+const QK=["s","h","g"];
+const qmatch=(o,st)=>(!st.s||inB(o,BUCK.find(b=>b.k==st.s)))&&(!st.h||o.hor.includes(st.h))&&(!st.g||o.goals.includes(st.g));
+const qres=st=>O.filter(o=>qmatch(o,st)).sort((a,b)=>(entry(b)??0)-(entry(a)??0));
+const qlab=k=>{const x=QS[k].o.find(([v])=>v==ST[k]);return x?x[1]:null};
+function wtg(n){const a=QK.map(k=>qlab(k)?`${{s:"сумма",h:"срок",g:"цель"}[k]} — ${qlab(k)}`:null).filter(Boolean).join(", ");
+ const t=`Денис, добрый день! Прошёл подбор на витрине${a?": "+a:""}. ${n?"Подходит "+VAR(n)+". ":""}Хочу индивидуальную консультацию.`;
+ return "https://t.me/"+TG+"?text="+encodeURIComponent(t)}
+const wrow=o=>{const r=RZ[o.razdel]||RZ.kl,pl0=String(o.place||"").split(",")[0];
+ return `<a class="wrow" href="#o/${o.id}"><span class="wi g-${o.razdel}"><i class="ti ${r.ic}"></i></span><span class="wt"><b>${esc(o.short)}</b><small>${esc(r.t)}${pl0?" · "+esc(pl0):""}</small></span><span class="wp">${M(entry(o))}<small>${o.razdel=="kom"||o.razdel=="kv"||(o.pays&&o.pays.length)?"сейчас":o.est?"оценка":"цена"}</small></span></a>`};
+V.shag=a=>{const step=a=="itog"?4:Math.max(1,Math.min(3,+a||1));
+ if(step<=3){const k=QK[step-1],q=QS[k],base={...ST};QK.slice(step-1).forEach(x=>base[x]=null);
+  const opts=q.o.map(([v,t])=>{const n=qres({...base,[k]:v}).length,b=k=="s"?BUCK.find(x=>x.k==v):null;
+   return `<button class="wopt${ST[k]==v?" on":""}" data-w="${k}" data-v="${v}"><b>${t}</b>${b?`<span>${b.d}</span>`:""}<em>${n?VAR(n):"подберу лично"}</em></button>`}).join("");
+  return `<div class="wiz"><div class="wtop"><a class="wback" href="${step>1?"#shag/"+(step-1):"#home"}"><i class="ti ti-arrow-left"></i>${step>1?"Назад":"На главную"}</a><span>Вопрос ${step} из 3</span></div><div class="wbar"><i style="width:${(step/3*100).toFixed(0)}%"></i></div>
+  <h1>${q.q}</h1>${opts}<a class="wskip" href="#shag/${step<3?step+1:"itog"}">Пропустить вопрос</a></div>`}
+ const res=qres(ST),sum=QK.map(qlab).filter(Boolean);
+ return `<div class="wiz"><div class="wtop"><a class="wback" href="#shag/3"><i class="ti ti-arrow-left"></i>Назад</a><span>Готово</span></div><div class="wbar"><i style="width:100%"></i></div>
+ <h1>${res.length?"Подходит "+VAR(res.length):"На витрине такого пока нет — подберу лично"}</h1>
+ <div class="wsum">${sum.map(x=>`<span>${x}</span>`).join("")}<a href="#shag/1">${sum.length?"изменить ответы":"ответить на вопросы"}</a></div>
+ ${res.slice(0,6).map(wrow).join("")}${res.length>6?`<a class="wall" href="#podbor">Показать все ${VAR(res.length)}</a>`:""}
+ <div class="wcta"><b>${res.length?"Обсудим подборку лично?":"Опишите цель — подберу варианты, которых нет на сайте"}</b><span>Ответы уже в сообщении — останется отправить.</span><a class="btn" href="${wtg(res.length)}" target="_blank" rel="noopener"><i class="ti ti-brand-telegram"></i>Индивидуальная консультация</a></div>
+ <a class="wlink" href="#portfel">Хотите разложить сумму по нескольким видам недвижимости? Конструктор портфеля →</a></div>`};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const k=b.dataset.w,i=QK.indexOf(k);ST[k]=b.dataset.v;
+ location.hash=i<2?"#shag/"+(i+2):"#shag/itog"});
 
 /* ---------- конструктор портфеля (#portfel, #portfel/vit): доли суммы по видам + сборка из витрины.
    Баллы — пример расчёта; методику утвердим с Анной Викторовной. ---------- */
@@ -583,15 +632,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rc]");if(!
  document.querySelectorAll(".rsb").forEach((x,i)=>x.classList.toggle("on",i==RC));document.querySelectorAll(".rch").forEach((x,i)=>x.classList.toggle("on",i==RC))});
 
 /* ---------- меню и маршруты ---------- */
-function rail(cur){const N=(h,ic,t,n,cls)=>`<a class="nav${cur==h?" cur":""}${cls||""}" href="#${h}"><i class="ti ${ic}"></i>${t}${n!=null?`<span class="n">${n}</span>`:""}</a>`;
+function rail(cur){const N=(h,ic,t,n,cls)=>`<a class="nav${cur==h.split("/")[0]?" cur":""}${cls||""}" href="#${h}"><i class="ti ${ic}"></i>${t}${n!=null?`<span class="n">${n}</span>`:""}</a>`;
  return `<div class="brand"><span class="mark"><i class="ti ti-building-bank"></i></span><span><b>Вложения в недвижимость</b><small>подборка Дениса Тарасова</small></span></div>
- ${N("home","ti-home","Главная")}${N("podbor","ti-wand","Подобрать за минуту")}${N("portfel","ti-chart-pie","Конструктор портфеля")}${N("zapros","ti-target-arrow","Запрос под вашу цель")}${N("novoe","ti-bell","Что нового",null," dot")}
+ ${N("home","ti-home","Главная")}${N("shag/1","ti-wand","Подобрать за минуту")}${N("portfel","ti-chart-pie","Конструктор портфеля")}${N("zapros","ti-target-arrow","Запрос под вашу цель")}${N("novoe","ti-bell","Что нового",null," dot")}
  <div class="grp">Куда вложить</div>${VIS.map(([k,r])=>N(r.h,r.ic,r.nav||r.t,nOf(k))).join("")}
  <div class="grp">Проверить</div>${N("sdelki","ti-trophy","Реальные сделки",CS.length)}
  <div class="grow"></div><a class="nav" href="${tg()}" target="_blank" rel="noopener"><i class="ti ti-brand-telegram"></i>Индивидуальная консультация</a>`}
 function tabs(cur){const sec=VIS.map(([k,r])=>r.h).concat(["razdely","novoe","o","portfel"]);
  const T=(h,ic,t,on)=>`<a class="tab${on?" cur":""}" href="${h}"${h.startsWith("http")?' target="_blank" rel="noopener"':""}><i class="ti ${ic}"></i>${t}</a>`;
- return T("#home","ti-home","Главная",cur=="home")+T("#podbor","ti-wand","Подобрать",cur=="podbor")+T("#razdely","ti-layout-grid","Разделы",sec.includes(cur))+T("#sdelki","ti-trophy","Сделки",cur=="sdelki")+T("#zapros","ti-target-arrow","Запрос",cur=="zapros")}
+ return T("#home","ti-home","Главная",cur=="home")+T("#shag/1","ti-wand","Подобрать",cur=="podbor"||cur=="shag")+T("#razdely","ti-layout-grid","Разделы",sec.includes(cur))+T("#sdelki","ti-trophy","Сделки",cur=="sdelki")+T("#zapros","ti-target-arrow","Запрос",cur=="zapros")}
 let last="";
 function render(top=true){const [v,arg]=(location.hash.slice(1)||"home").split("/");let html,cur=v;
  if(v=="o")html=obj(arg);else if(H2R[v])html=section(H2R[v],v=="kommerciya"?"kom":v=="kvartiry"?"kv":arg);else if(V[v])html=V[v](top?arg:null);else{cur="home";html=V.home()}
@@ -599,7 +648,28 @@ function render(top=true){const [v,arg]=(location.hash.slice(1)||"home").split("
  document.getElementById("rail").innerHTML=rail(v=="o"&&BY[arg]?RZ[BY[arg].razdel].h:H2R[v]?RZ[H2R[v]].h:cur);
  document.getElementById("tabbar").innerHTML=tabs(cur);
  if(v=="zapros")zlink();if(v=="portfel")kAll();
+ if(TGA)TGA.back(v&&v!="home");
  if(top)window.scrollTo(0,0)}
+/* Telegram: витрина открыта как мини-приложение. Свой мост вместо telegram-web-app.js (telegram.org в России
+   может не открываться — тогда сайт ждал бы скрипт). Ссылка t.me/<бот>?startapp=shag или ?start=shag — сразу пошаговый подбор. */
+const TGH=new URLSearchParams(location.hash.slice(1));
+const INTG=TGH.has("tgWebAppData")||TGH.has("tgWebAppVersion")||!!window.TelegramWebviewProxy||sessionStorage.getItem("intg")=="1";
+if(INTG)try{sessionStorage.setItem("intg","1")}catch(e){}
+function tgEv(t,d){try{const j=JSON.stringify(d||{});
+ if(window.TelegramWebviewProxy)window.TelegramWebviewProxy.postEvent(t,j);
+ else if(window.external&&"notify" in window.external)window.external.notify(JSON.stringify({eventType:t,eventData:d||{}}));
+ else if(window.parent!==window)window.parent.postMessage(JSON.stringify({eventType:t,eventData:d||{}}),"*")}catch(e){}}
+const TGA=INTG?{back:v=>tgEv("web_app_setup_back_button",{is_visible:!!v}),link:u=>tgEv("web_app_open_tg_link",{path_full:u.replace(/^https:\/\/t\.me/,"")})}:null;
+window.Telegram=window.Telegram||{};
+window.Telegram.WebView=window.Telegram.WebView||{receiveEvent(n){if(n=="back_button_pressed")history.back()}};
+addEventListener("message",e=>{try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data;if(m&&m.eventType=="back_button_pressed")history.back()}catch(x){}});
+(function(){const sp=TGH.get("tgWebAppStartParam")||new URLSearchParams(location.search).get("start");
+ const to=sp?(sp=="shag"?"shag/1":sp.replace(/__/g,"/")):null;
+ if(INTG){tgEv("web_app_ready");tgEv("web_app_expand");tgEv("web_app_set_header_color",{color:"#f8fbff"});tgEv("web_app_set_background_color",{color:"#f0f6fc"});
+  document.addEventListener("click",e=>{const a=e.target.closest('a[href^="https://t.me/"]');if(a){e.preventDefault();TGA.link(a.href)}})}
+ const tgHash=TGH.has("tgWebAppData")||TGH.has("tgWebAppVersion");
+ if(to&&(!location.hash||tgHash))history.replaceState(null,"",location.pathname+location.search+"#"+to);
+ else if(tgHash)history.replaceState(null,"",location.pathname+location.search+"#home")})();
 addEventListener("hashchange",()=>render(true));render(true);
 </script>
 </body></html>
