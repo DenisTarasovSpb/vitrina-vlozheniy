@@ -653,7 +653,7 @@ function render(top=true){const [v,arg]=(location.hash.slice(1)||"home").split("
 /* Telegram: витрина открыта как мини-приложение. Свой мост вместо telegram-web-app.js (telegram.org в России
    может не открываться — тогда сайт ждал бы скрипт). Ссылка t.me/<бот>?startapp=shag или ?start=shag — сразу пошаговый подбор. */
 const TGH=new URLSearchParams(location.hash.slice(1));
-const INTG=TGH.has("tgWebAppData")||TGH.has("tgWebAppVersion")||!!window.TelegramWebviewProxy||sessionStorage.getItem("intg")=="1";
+const INTG=TGH.has("tgWebAppData")||TGH.has("tgWebAppVersion")||location.search.includes("tgWebAppStartParam")||!!window.TelegramWebviewProxy||sessionStorage.getItem("intg")=="1";
 if(INTG)try{sessionStorage.setItem("intg","1")}catch(e){}
 function tgEv(t,d){try{const j=JSON.stringify(d||{});
  if(window.TelegramWebviewProxy)window.TelegramWebviewProxy.postEvent(t,j);
@@ -661,9 +661,12 @@ function tgEv(t,d){try{const j=JSON.stringify(d||{});
  else if(window.parent!==window)window.parent.postMessage(JSON.stringify({eventType:t,eventData:d||{}}),"*")}catch(e){}}
 const TGA=INTG?{back:v=>tgEv("web_app_setup_back_button",{is_visible:!!v}),link:u=>tgEv("web_app_open_tg_link",{path_full:u.replace(/^https:\/\/t\.me/,"")})}:null;
 window.Telegram=window.Telegram||{};
-window.Telegram.WebView=window.Telegram.WebView||{receiveEvent(n){if(n=="back_button_pressed")history.back()}};
-addEventListener("message",e=>{try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data;if(m&&m.eventType=="back_button_pressed")history.back()}catch(x){}});
-(function(){const sp=TGH.get("tgWebAppStartParam")||new URLSearchParams(location.search).get("start");
+let NAV=0;addEventListener("hashchange",()=>NAV++);
+function tgBack(){if(NAV>0){NAV-=2;history.back()}else location.hash="#home"}
+window.Telegram.WebView=window.Telegram.WebView||{receiveEvent(n){if(n=="back_button_pressed")tgBack()}};
+addEventListener("message",e=>{try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data;if(m&&m.eventType=="back_button_pressed")tgBack()}catch(x){}});
+(function(){const QS=new URLSearchParams(location.search);let sp=QS.get("tgWebAppStartParam")||TGH.get("tgWebAppStartParam")||QS.get("start");
+ if(!sp&&TGH.has("tgWebAppData"))try{sp=new URLSearchParams(TGH.get("tgWebAppData")).get("start_param")}catch(e){}
  const to=sp?(sp=="shag"?"shag/1":sp.replace(/__/g,"/")):null;
  if(INTG){tgEv("web_app_ready");tgEv("web_app_expand");tgEv("web_app_set_header_color",{color:"#f8fbff"});tgEv("web_app_set_background_color",{color:"#f0f6fc"});
   document.addEventListener("click",e=>{const a=e.target.closest('a[href^="https://t.me/"]');if(a){e.preventDefault();TGA.link(a.href)}})}
